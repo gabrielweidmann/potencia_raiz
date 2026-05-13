@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practicá Potencias y Raíces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6e3;
+    --bg-soft: #f5ecd0;
+    --ink: #1a1814;
+    --ink-soft: #5a544a;
+    --accent: #d64933;
+    --accent-soft: #f1bfa0;
+    --success: #2d6a4f;
+    --success-soft: #b7e4c7;
+    --error: #b00020;
+    --error-soft: #f4c2c2;
+    --paper: #fffaee;
+    --border: #1a1814;
+    --shadow: 6px 6px 0 var(--ink);
+    --shadow-sm: 3px 3px 0 var(--ink);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Fraunces', Georgia, serif;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(214, 73, 51, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(45, 106, 79, 0.06) 0%, transparent 40%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+    position: relative;
+  }
+
+  header::before {
+    content: "√ x² ÷ × −";
+    position: absolute;
+    top: 0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.5em;
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-top: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+
+  .section {
+    background: var(--paper);
+    border: 2.5px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border-radius: 4px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px dashed var(--ink);
+  }
+
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 0.25rem 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .section-desc {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  .exercise {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto auto;
+    gap: 1rem;
+    align-items: center;
+    transition: transform 0.15s ease;
+  }
+
+  .exercise:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ex-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 2.5rem;
+  }
+
+  .ex-question {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .ex-question sup {
+    font-size: 0.75em;
+    vertical-align: super;
+  }
+
+  .ex-input {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 600;
+    width: 90px;
+    padding: 0.5rem 0.75rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+
+  .ex-input:focus {
+    outline: none;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transform: translate(-2px, -2px);
+  }
+
+  .ex-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+  }
+
+  .ex-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .ex-btn.check { background: var(--accent); color: white; border-color: var(--ink); }
+  .ex-btn.check:hover { background: var(--ink); color: var(--accent); }
+
+  .feedback {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    padding: 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .feedback.show {
+    max-height: 1500px;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--ink);
+  }
+
+  .feedback.correct {
+    background: var(--success-soft);
+    border-left-color: var(--success);
+  }
+
+  .feedback.incorrect {
+    background: var(--error-soft);
+    border-left-color: var(--error);
+  }
+
+  .feedback.solution {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .feedback-body {
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .feedback-body code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0,0,0,0.08);
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    font-size: 0.95em;
+  }
+
+  .feedback-body .step {
+    margin: 0.4rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(0,0,0,0.2);
+  }
+
+  .feedback-body strong {
+    font-weight: 700;
+  }
+
+  .legend {
+    background: var(--bg-soft);
+    border: 2px solid var(--ink);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .legend strong {
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .legend code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--paper);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--ink);
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .exercise {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "num num"
+        "q q"
+        "input input"
+        "check sol";
+      gap: 0.6rem;
+    }
+    .ex-number { grid-area: num; }
+    .ex-question { grid-area: q; font-size: 1.2rem; }
+    .ex-input { grid-area: input; width: 100%; }
+    .ex-btn.check { grid-area: check; }
+    .ex-btn.solution { grid-area: sol; }
+    .section { padding: 1.25rem; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>Practicá <em>potencias</em>, <em>raíces</em><br>y operaciones combinadas</h1>
+    <p class="subtitle">Resolvé, escribí tu respuesta y verificá si está bien.</p>
+  </header>
+
+  <!-- ============================================== -->
+  <!-- SECCIÓN 1: POTENCIAS                            -->
+  <!-- ============================================== -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Potencias</h2>
+    </div>
+    <div class="legend">
+      <strong>Recordá:</strong> Una potencia <code>a<sup>n</sup></code> significa multiplicar <strong>a</strong> por sí mismo <strong>n</strong> veces.
+      Por ejemplo: <code>3<sup>2</sup></code> = 3 × 3 = <strong>9</strong>.
+    </div>
+    <div id="potencias-list"></div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- SECCIÓN 2: RAÍCES                               -->
+  <!-- ============================================== -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Raíces cuadradas</h2>
+    </div>
+    <div class="legend">
+      <strong>Recordá:</strong> La raíz cuadrada <code>√a</code> es el número que, elevado al cuadrado, da <strong>a</strong>.
+      Por ejemplo: <code>√9</code> = <strong>3</strong> porque <strong>3 × 3 = 9</strong>.
+    </div>
+    <div id="raices-list"></div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- SECCIÓN 3: OPERACIONES COMBINADAS               -->
+  <!-- ============================================== -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Operaciones combinadas</h2>
+    </div>
+    <div class="legend">
+      <strong>Orden de las operaciones:</strong>
+      <span style="display:block; margin-top:0.4rem;">
+        1️⃣ Primero: <strong>potencias y raíces</strong> &nbsp;·&nbsp;
+        2️⃣ Después: <strong>× y ÷</strong> &nbsp;·&nbsp;
+        3️⃣ Por último: <strong>+ y −</strong>
+      </span>
+    </div>
+    <div id="combinadas-list"></div>
+  </section>
+
+  <footer>
+    ✦ ¡Vos podés! Cada error es una chance para aprender ✦
+  </footer>
+
+</div>
+
+<script>
+// ============================================
+// DATOS DE LOS EJERCICIOS
+// ============================================
+
+const potencias = [
+  { q: '2<sup>3</sup>', a: 8, sol: ['2³ significa multiplicar el 2 tres veces.', '2 × 2 × 2', '= 4 × 2 = <strong>8</strong>'] },
+  { q: '3<sup>2</sup>', a: 9, sol: ['3² significa multiplicar el 3 dos veces.', '3 × 3 = <strong>9</strong>'] },
+  { q: '5<sup>2</sup>', a: 25, sol: ['5² significa multiplicar el 5 dos veces.', '5 × 5 = <strong>25</strong>'] },
+  { q: '4<sup>2</sup>', a: 16, sol: ['4² significa multiplicar el 4 dos veces.', '4 × 4 = <strong>16</strong>'] },
+  { q: '10<sup>3</sup>', a: 1000, sol: ['10³ significa multiplicar el 10 tres veces.', '10 × 10 × 10', '= 100 × 10 = <strong>1000</strong>'] },
+  { q: '2<sup>4</sup>', a: 16, sol: ['2⁴ significa multiplicar el 2 cuatro veces.', '2 × 2 × 2 × 2', '= 4 × 4 = <strong>16</strong>'] },
+  { q: '6<sup>2</sup>', a: 36, sol: ['6² significa multiplicar el 6 dos veces.', '6 × 6 = <strong>36</strong>'] },
+  { q: '7<sup>2</sup>', a: 49, sol: ['7² significa multiplicar el 7 dos veces.', '7 × 7 = <strong>49</strong>'] },
+  { q: '1<sup>5</sup>', a: 1, sol: ['1 elevado a cualquier potencia siempre da 1.', '1 × 1 × 1 × 1 × 1 = <strong>1</strong>'] },
+  { q: '3<sup>3</sup>', a: 27, sol: ['3³ significa multiplicar el 3 tres veces.', '3 × 3 × 3', '= 9 × 3 = <strong>27</strong>'] }
+];
+
+const raices = [
+  { q: '√4', a: 2, sol: ['Buscamos un número que multiplicado por sí mismo dé 4.', '2 × 2 = 4', 'Entonces √4 = <strong>2</strong>'] },
+  { q: '√9', a: 3, sol: ['Buscamos un número que multiplicado por sí mismo dé 9.', '3 × 3 = 9', 'Entonces √9 = <strong>3</strong>'] },
+  { q: '√16', a: 4, sol: ['Buscamos un número que multiplicado por sí mismo dé 16.', '4 × 4 = 16', 'Entonces √16 = <strong>4</strong>'] },
+  { q: '√25', a: 5, sol: ['Buscamos un número que multiplicado por sí mismo dé 25.', '5 × 5 = 25', 'Entonces √25 = <strong>5</strong>'] },
+  { q: '√1', a: 1, sol: ['Buscamos un número que multiplicado por sí mismo dé 1.', '1 × 1 = 1', 'Entonces √1 = <strong>1</strong>'] },
+  { q: '√36', a: 6, sol: ['Buscamos un número que multiplicado por sí mismo dé 36.', '6 × 6 = 36', 'Entonces √36 = <strong>6</strong>'] },
+  { q: '√49', a: 7, sol: ['Buscamos un número que multiplicado por sí mismo dé 49.', '7 × 7 = 49', 'Entonces √49 = <strong>7</strong>'] },
+  { q: '√64', a: 8, sol: ['Buscamos un número que multiplicado por sí mismo dé 64.', '8 × 8 = 64', 'Entonces √64 = <strong>8</strong>'] },
+  { q: '√100', a: 10, sol: ['Buscamos un número que multiplicado por sí mismo dé 100.', '10 × 10 = 100', 'Entonces √100 = <strong>10</strong>'] },
+  { q: '√81', a: 9, sol: ['Buscamos un número que multiplicado por sí mismo dé 81.', '9 × 9 = 81', 'Entonces √81 = <strong>9</strong>'] }
+];
+
+const combinadas = [
+  {
+    q: '2<sup>2</sup> + 3',
+    a: 7,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia primero.',
+      '2² = 2 × 2 = 4',
+      '<strong>Paso 2:</strong> Hacemos la suma.',
+      '4 + 3 = <strong>7</strong>'
+    ]
+  },
+  {
+    q: '√9 + 5',
+    a: 8,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la raíz primero.',
+      '√9 = 3 (porque 3 × 3 = 9)',
+      '<strong>Paso 2:</strong> Hacemos la suma.',
+      '3 + 5 = <strong>8</strong>'
+    ]
+  },
+  {
+    q: '3<sup>2</sup> − 4',
+    a: 5,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia primero.',
+      '3² = 3 × 3 = 9',
+      '<strong>Paso 2:</strong> Hacemos la resta.',
+      '9 − 4 = <strong>5</strong>'
+    ]
+  },
+  {
+    q: '√16 × 2',
+    a: 8,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la raíz primero.',
+      '√16 = 4 (porque 4 × 4 = 16)',
+      '<strong>Paso 2:</strong> Hacemos la multiplicación.',
+      '4 × 2 = <strong>8</strong>'
+    ]
+  },
+  {
+    q: '2<sup>3</sup> ÷ 4',
+    a: 2,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia primero.',
+      '2³ = 2 × 2 × 2 = 8',
+      '<strong>Paso 2:</strong> Hacemos la división.',
+      '8 ÷ 4 = <strong>2</strong>'
+    ]
+  },
+  {
+    q: '5<sup>2</sup> − √25',
+    a: 20,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia y la raíz primero.',
+      '5² = 5 × 5 = 25',
+      '√25 = 5 (porque 5 × 5 = 25)',
+      '<strong>Paso 2:</strong> Hacemos la resta.',
+      '25 − 5 = <strong>20</strong>'
+    ]
+  },
+  {
+    q: '√36 + 2 × 3',
+    a: 12,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la raíz.',
+      '√36 = 6',
+      '<strong>Paso 2:</strong> Hacemos la multiplicación (va antes que la suma).',
+      '2 × 3 = 6',
+      '<strong>Paso 3:</strong> Hacemos la suma.',
+      '6 + 6 = <strong>12</strong>'
+    ]
+  },
+  {
+    q: '10 − 2<sup>2</sup>',
+    a: 6,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia primero.',
+      '2² = 2 × 2 = 4',
+      '<strong>Paso 2:</strong> Hacemos la resta.',
+      '10 − 4 = <strong>6</strong>'
+    ]
+  },
+  {
+    q: '√4 × 3 + 1',
+    a: 7,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la raíz.',
+      '√4 = 2',
+      '<strong>Paso 2:</strong> Hacemos la multiplicación (va antes que la suma).',
+      '2 × 3 = 6',
+      '<strong>Paso 3:</strong> Hacemos la suma.',
+      '6 + 1 = <strong>7</strong>'
+    ]
+  },
+  {
+    q: '3<sup>2</sup> + √16 ÷ 2',
+    a: 11,
+    sol: [
+      '<strong>Paso 1:</strong> Resolvemos la potencia y la raíz.',
+      '3² = 9',
+      '√16 = 4',
+      '<strong>Paso 2:</strong> Hacemos la división (va antes que la suma).',
+      '4 ÷ 2 = 2',
+      '<strong>Paso 3:</strong> Hacemos la suma.',
+      '9 + 2 = <strong>11</strong>'
+    ]
+  }
+];
+
+// ============================================
+// RENDERIZADO
+// ============================================
+
+function renderExercises(data, containerId, prefix) {
+  const container = document.getElementById(containerId);
+  data.forEach((ex, i) => {
+    const id = `${prefix}-${i}`;
+    const div = document.createElement('div');
+    div.className = 'exercise';
+    div.innerHTML = `
+      <span class="ex-number">${String(i + 1).padStart(2, '0')}.</span>
+      <span class="ex-question">${ex.q} =</span>
+      <input type="text" class="ex-input" id="input-${id}" placeholder="?" autocomplete="off" inputmode="numeric">
+      <button class="ex-btn check" onclick="checkAnswer('${id}', ${ex.a})">Verificar</button>
+      <button class="ex-btn solution" onclick="showSolution('${id}', ${JSON.stringify(ex.sol).replace(/"/g, '&quot;')}, ${ex.a})">Ver solución</button>
+      <div class="feedback" id="feedback-${id}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+renderExercises(potencias, 'potencias-list', 'p');
+renderExercises(raices, 'raices-list', 'r');
+renderExercises(combinadas, 'combinadas-list', 'c');
+
+// ============================================
+// LÓGICA DE VERIFICACIÓN
+// ============================================
+
+function checkAnswer(id, correct) {
+  const input = document.getElementById(`input-${id}`);
+  const feedback = document.getElementById(`feedback-${id}`);
+  const userAnswer = input.value.trim();
+
+  if (userAnswer === '') {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">✏️ Escribí tu respuesta</div>
+      <div class="feedback-body">Primero anotá lo que pensás que es el resultado y después tocá "Verificar".</div>
+    `;
+    return;
+  }
+
+  const num = Number(userAnswer.replace(',', '.'));
+
+  if (isNaN(num)) {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">🤔 Eso no parece un número</div>
+      <div class="feedback-body">Escribí solo el número del resultado, sin letras ni símbolos.</div>
+    `;
+    return;
+  }
+
+  if (num === correct) {
+    feedback.className = 'feedback show correct';
+    feedback.innerHTML = `
+      <div class="feedback-title">✅ ¡Muy bien! Está correcto.</div>
+      <div class="feedback-body">El resultado es <strong>${correct}</strong>. ¡Seguí así!</div>
+    `;
+  } else {
+    feedback.className = 'feedback show incorrect';
+    feedback.innerHTML = `
+      <div class="feedback-title">❌ No es correcto, probá de nuevo</div>
+      <div class="feedback-body">Tu respuesta fue <strong>${num}</strong>. Pensalo otra vez, y si necesitás ayuda tocá "Ver solución".</div>
+    `;
+  }
+}
+
+function showSolution(id, steps, correct) {
+  const feedback = document.getElementById(`feedback-${id}`);
+  const stepsHtml = steps.map(s => `<div class="step">${s}</div>`).join('');
+  feedback.className = 'feedback show solution';
+  feedback.innerHTML = `
+    <div class="feedback-title">💡 Solución paso a paso</div>
+    <div class="feedback-body">
+      ${stepsHtml}
+      <div class="step" style="margin-top:0.75rem; font-size:1.05em;">
+        <strong>Resultado final: ${correct}</strong>
+      </div>
+    </div>
+  `;
+}
+
+// Permitir verificar con Enter
+document.querySelectorAll('.ex-input').forEach(input => {
+  input.addEventListener('keypress', e => {
+    if (e.key === 'Enter') {
+      const btn = input.parentElement.querySelector('.ex-btn.check');
+      btn.click();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
